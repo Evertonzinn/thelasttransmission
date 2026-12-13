@@ -72,10 +72,11 @@ export function buildWorld({scene,box,target}){
   sign('NÓ 07 • REDE AUTÔNOMA',0,3.5,-21.2,7,.75);
   const lobbyLight=new T.PointLight(0x8ddaff,35,12);lobbyLight.position.set(0,3.6,-16);scene.add(lobbyLight);
   // Upper control consoles. Clear center path to the elevator.
-  for(const side of [-1,1]){box(side*4.3,32.6,-19.2,2.8,1.2,1.3,dark,true);box(side*4.3,33.3,-19.65,2.7,.23,.35,steel);sign(side<0?'87.6 MHz / EMERGÊNCIA':'IA / REGISTRO 17',side*4.3,33.7,-19.79,2.5,.65);box(side*4.3,33.23,-18.8,2.4,.07,.14,side<0?cyan:amber);}
+  for(const side of [-1,1]){box(side*4.3,32.6,-19.2,2.8,1.2,1.3,dark,true);box(side*4.3,33.3,-19.65,2.7,.23,.35,steel);sign(side<0?'92.3 MHz / EMERGÊNCIA':'REGISTROS URBANOS',side*4.3,33.7,-19.79,2.5,.65);box(side*4.3,33.23,-18.8,2.4,.07,.14,side<0?cyan:amber);}
   target('radio',-4.3,33.5,-18.5,'Console de comunicação','cabin');
-  target('clue',4.3,33.5,-18.5,'Registro técnico da IA','cabin');
+  target('clue',4.3,33.5,-18.5,'Registros urbanos','cabin');
   for(const side of [-1,1]){box(side*5.5,32.6,-12.5,1.6,1.2,1.7,dark,true);sign('OFFLINE',side*5.5,33.5,-12.5,1.4,.5);}
+  sign('METEOROLOGIA',5.5,34,-12.5,1.4,.5);target('weather',5.5,33.55,-13.5,'Documentos meteorológicos','cabin');
   const topLight=new T.PointLight(0xb7e4ff,55,18);topLight.position.set(0,35.8,-17);scene.add(topLight);
   for(const [material,items] of accents){const m=typeof material==='number'?new T.MeshStandardMaterial({color:material}):material;const batch=new T.InstancedMesh(new T.BoxGeometry(1,1,1),m,items.length);items.forEach(([x,y,z,w,h,d],i)=>{dummy.position.set(x,y,z);dummy.scale.set(w,h,d);dummy.updateMatrix();batch.setMatrixAt(i,dummy.matrix);});batch.instanceMatrix.needsUpdate=true;scene.add(batch);}
   return {update(time){beacon.intensity=8+32*Math.pow(Math.max(0,Math.sin(time*2.6)),5);}};

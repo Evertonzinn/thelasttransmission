@@ -1,14 +1,10 @@
-# Última Transmissão / The Last Transmission
-
-MVP experimental de exploração narrativa para navegador. Execute `npm install` e `npm run dev` (Node.js 20.19+ ou 22.12+). Abra o endereço mostrado no terminal.
-
-Capítulo 1: O sinal. Explore a cidade, entre na torre, investigue o registro e responda à transmissão. As realidades são independentes; a intervenção não reescreve a cidade do protagonista. O roteiro do protótipo é provisório.
-
-Controles: WASD, mouse, Shift para correr, E para interagir, M mapa, J caderno, F lanterna, Esc pausa. O jogo usa teclado e mouse.
-
-Sem backend, contas ou serviços externos em execução. Assets geométricos procedurais, áudio sintetizado e legendas provisórias. `npm run build` gera dist/; `npm test` verifica a lógica narrativa.
-
-## MVP 0.2 — Nó 07
-A cidade tem arquitetura vertical futurista, infraestrutura autônoma desativada e torre de controle aéreo com cabine a 32 m. Entre pela avenida central, aproxime-se do painel do elevador no fundo do térreo, mire e pressione E, depois selecione Viajar. Na cabine, use o console de comunicação à esquerda e o registro à direita. O painel central leva de volta ao térreo. O elevador é uma transição interativa sem animação contínua. O minimapa muda de acordo com o andar.
-
-Validação manual: iniciar; chegar à entrada; subir; captar sinal; consultar registro; responder; ouvir consequência; descer; verificar colisões nas janelas e reiniciar para testar a outra escolha. Não há assets externos nem nova dependência.
+# The Last Transmission — Parte 1
+Versão 0.3.0. Roteiro de referência: The_Last_Transmission_Parte_01_Torre_e_Hospital.pdf, v1.0 de 13/12/2026.
+## Executar
+Node.js 20.19+ ou 22.12+. npm install; npm run dev. npm test verifica as regras narrativas e navegação; npm run build gera dist/.
+## Controles
+WASD, mouse, Shift, E interagir, F lanterna, M mapa, J caderno, Esc pausa.
+## Percurso de validação
+Explore e entre na torre. Use o elevador. A primeira transmissão é automática; tente responder. Leia os registros urbanos e climáticos; aguarde as duas transmissões. Desça e siga ao hospital a leste da cidade (mapa M). Porta principal fechada; contorne pela esquerda para ambulâncias. Explore o hospital, silencie o monitor, investigue a porta e a planta. Na C01, ative energia auxiliar e libere emergência. Leia o tablet. Retorne à cabine, registre no rádio/caderno, tente 92.3, busque outro sinal e compare o documento meteorológico.
+## Limites
+Arte geométrica procedural, legendas, áudio sintetizado, elevador por transição. Sem combate, escolhas de intervenção, revelação da IA como causa ou revelação das realidades. Sem salvamento entre sessões. Bateria: 30 segundos de consulta, pista essencial exibida imediatamente. A frequência do meteorologista permanece indefinida.
