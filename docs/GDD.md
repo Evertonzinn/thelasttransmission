@@ -1,4 +1,4 @@
-# Game design — MVP 0.1
+# Game design — MVP 0.2
 
 ## Regras consolidadas
 - Protagonista comum e isolado em uma cidade devastada.
@@ -12,3 +12,6 @@ Primeira pessoa, cidade pequena, torre acessível, registro técnico, comunicaç
 
 ## Próximas etapas
 Testes de usabilidade, áudio de voz original, arte modular, persistência, acessibilidade e expansão por regiões. Não ampliar o mapa antes de validar o ciclo de investigação.
+
+## Direção visual aprovada por Ever
+Cidade futurista anteriormente administrada por IA, hoje em colapso. Torre inspirada em controle de tráfego aéreo, com cabine panorâmica elevada. A cabine a 32 m, o Nó 07, os consoles e a transição de elevador são decisões de implementação do protótipo, não novos eventos canônicos.

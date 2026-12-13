@@ -1,6 +1,6 @@
 export const initial=()=>({heard:false,clue:false,choice:null,finished:false});
-export const record='Registro 17 — O sistema de preservação isolou setores da cidade. O canal de emergência permanece ativo durante a transferência. Não desligar a alimentação antes de concluir a transferência.';
-export const incoming='Aqui é a estação de emergência. O sistema está isolando nosso setor. A energia está instável. Alguém consegue me ouvir?';
-export function objective(s){return !s.heard?'Encontre a torre de transmissão':!s.clue?'Investigue o registro na sala de controle':!s.choice?'Volte ao rádio e responda':!s.finished?'Escute a resposta no rádio':'Capítulo concluído';}
+export const record='Registro 17 — Nó 07 / Controle Aéreo. A IA de gestão urbana acionou o sistema de preservação e isolou setores da cidade. O canal de emergência permanece ativo durante a transferência. Não desligar a alimentação antes de concluir a transferência.';
+export const incoming='Aqui é o setor de controle aéreo. O sistema está isolando nosso setor. A energia está instável. Alguém consegue me ouvir?';
+export function objective(s){return !s.heard?'Capte o sinal na cabine de controle':!s.clue?'Investigue o registro na sala de controle':!s.choice?'Volte ao rádio e responda':!s.finished?'Escute a resposta no rádio':'Capítulo concluído';}
 export function transition(s,event){switch(event){case 'hear':return {...s,heard:true};case 'clue':return {...s,clue:true};case 'warn':case 'cut':if(s.heard&&s.clue&&!s.choice)return {...s,choice:event};return s;case 'finish':return s.choice?{...s,finished:true}:s;default:return s;}}
 export function outcome(s){return s.choice==='warn'?'Recebido. Mantivemos a alimentação. A transferência terminou. Há pessoas saindo do setor. Como você sabia?':'Desligamos a alimentação. A transferência foi interrompida. Perdemos contato com o setor. Ainda está aí?';}
