@@ -21,14 +21,14 @@ const doorLine=box(40,1.8,12.22,.07,3,.05,red);
 label('EMERGÊNCIA',40,3.25,12.25,3.4);
 target('blocked',42.4,1.55,12.35,'Painel de acesso','ground');
 // alcoves separated from center corridor with actual openings.
-w(37.5,14.4,.3,4.8);w(37.5,22,.3,4);
+w(37.5,14.4,.3,4.8);w(37.5,23.1,.3,1.8);
 w(42.5,15,.3,6);w(42.5,22,.3,4);
 w(33.2,19.6,8.2,.3);
-label('CENTRAL C01 / MANUTENÇÃO',33,2.7,19.4,6);
+label('CENTRAL C01 / MANUTENÇÃO',33,2.7,19.4,6);label('C01 ←',37.35,2.65,22.8,2.6,Math.PI/2);
 label('ATENDIMENTO',33,2.9,16.9,4);
 label('INTERNAÇÃO / CONSULTÓRIOS',47,2.8,20,6);
-label('PLANTA DO HOSPITAL',43.05,2.35,21.2,3.6,Math.PI/2);
-target('floorplan',43.1,1.6,21.2,'Planta do hospital','ground');
+label('PLANTA DO HOSPITAL',42.31,2.35,21.2,3.6,Math.PI/2);
+target('floorplan',42.2,1.6,21.2,'Planta do hospital','ground');
 box(32, .55,21.5,2,1.1,1.2,trim,true);label('C01',32,1.85,21.9,2);
 target('central',32,1.55,20.75,'Terminal Central C01','ground');
 // Empty bed, monitor and abandoned belongings.
