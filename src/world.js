@@ -1,5 +1,5 @@
 import * as T from 'three';
-import {textured,model,capsuleHull} from './art.js';
+import {textured,model,capsuleHull,chamferedBuilding} from './art.js';
 
 export function buildWorld({scene,box,target}){
   const steel=0x74838d,dark=0x26343f,concrete=0x52616b;
@@ -20,7 +20,7 @@ export function buildWorld({scene,box,target}){
   function detail(x,y,z,w,h,d,material){if(!accents.has(material))accents.set(material,[]);accents.get(material).push([x,y,z,w,h,d]);}
   for(const side of [-1,1])for(const z of [-43,-26,-6,29,46]){
     const x=side*(17+rnd()*4),h=19+rnd()*21,w=10+rnd()*4,d=9+rnd()*4;
-    const body=box(x,h/2,z,w,h,d,textured(side===1?0x8999a3:0xa4aaac,'concrete',3,8),true);if(z===-26||z===46){body.visible=false;capsuleHull(scene,x,h/2,z,w,h,d,textured(0x81929b,'metal',4,10));}
+    const body=box(x,h/2,z,w,h,d,textured(side===1?0x8999a3:0xa4aaac,'concrete',3,8),true);if(z===-26||z===46){body.visible=false;chamferedBuilding(scene,x,h/2,z,w,h,d,textured(0x81929b,'metal',1,1));}
     box(x,h*.92,z,w+.5,.65,d+.5,dark);box(x,h+.45,z,w*.72,.9,d*.65,steel);
     for(const k of [-1,1]){
       detail(x+k*(w/2+.12),h/2,z,.22,h,.35,steel);

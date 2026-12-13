@@ -24,3 +24,6 @@ export function model(name,parent,{position=[0,0,0],rotation=0,scale=1,fallback=
  return holder;
 }
 export function capsuleHull(scene,x,y,z,w,h,d,material){const g=new T.CylinderGeometry(w/2,w*.43,h,16,1);const m=new T.Mesh(g,material);m.scale.z=d/w;m.position.set(x,y,z);m.castShadow=true;m.receiveShadow=true;scene.add(m);return m;}
+
+// Chamfered facade with broad flat faces matching the original navigation footprint.
+export function chamferedBuilding(scene,x,y,z,w,h,d,material){const a=w/2,b=d/2,c=Math.min(w,d)*.095;const s=new T.Shape();s.moveTo(-a+c,-b);s.lineTo(a-c,-b);s.lineTo(a,-b+c);s.lineTo(a,b-c);s.lineTo(a-c,b);s.lineTo(-a+c,b);s.lineTo(-a,b-c);s.lineTo(-a,-b+c);s.closePath();const g=new T.ExtrudeGeometry(s,{depth:h,bevelEnabled:false});g.rotateX(-Math.PI/2);g.translate(0,-h/2,0);const m=new T.Mesh(g,material);m.position.set(x,y,z);m.castShadow=true;m.receiveShadow=true;scene.add(m);return m;}
