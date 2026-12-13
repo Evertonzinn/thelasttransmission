@@ -1,0 +1,4 @@
+# Art pass 0.4
+Original self-contained glTF 2.0 assets (vehicle, handheld radio, hospital bed, smart lamp, monitor), authored for this project, no external asset downloads or third-party asset license dependencies. Models use faceted bevels and PBR parameters; they are not photogrammetry or final AAA assets. Textures generated locally at runtime using Canvas, with roughness, bump and metalness. Environment lighting uses Three.js RoomEnvironment and PMREM. Existing collision geometry is retained when visual fallback meshes are hidden. No narrative changes. The model loader uses Vite BASE_URL and keeps fallback geometry on load failure.
+
+Manual checks: road and tower, glTF network requests, hospital entry and all interactions, C01 door and tablet, performance at 1080p. Browser WebGL2 required.

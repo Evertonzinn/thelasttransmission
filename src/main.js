@@ -1,25 +1,26 @@
 import * as T from 'three';
 import './style.css';
+import {setupAtmosphere,textured,model} from './art.js';
 import {buildWorld} from './world.js';
 import {canMove,levels,arrival,findTarget} from './navigation.js';
 import {initial,objective,transition,lines,journal} from './story.js';
 import {buildHospital} from './hospital.js';
 const $=id=>document.getElementById(id);
-const scene=new T.Scene();scene.background=new T.Color(0x364958);scene.fog=new T.FogExp2(0x364958,.0085);
+const scene=new T.Scene();scene.background=new T.Color(0x71818b);scene.fog=new T.FogExp2(0x71818b,.009);
 const camera=new T.PerspectiveCamera(70,innerWidth/innerHeight,.1,250);camera.position.set(0,1.7,36);camera.rotation.order='YXZ';
 let renderer;try{renderer=new T.WebGLRenderer({antialias:true,powerPreference:'high-performance'});}catch(e){$('body').textContent='WebGL indisponível. Use um navegador com aceleração gráfica.';throw e;}
-renderer.setSize(innerWidth,innerHeight);renderer.setPixelRatio(Math.min(devicePixelRatio,1.7));renderer.toneMapping=T.ACESFilmicToneMapping;renderer.toneMappingExposure=1.15;renderer.shadowMap.enabled=true;renderer.shadowMap.type=T.PCFSoftShadowMap;$('game').appendChild(renderer.domElement);
-scene.add(new T.HemisphereLight(0xb5d6f4,0x333742,2.2));const sun=new T.DirectionalLight(0xffd8bb,2.2);sun.position.set(-40,65,25);sun.castShadow=true;Object.assign(sun.shadow.camera,{left:-65,right:65,top:65,bottom:-65,far:180});sun.shadow.mapSize.set(1024,1024);scene.add(sun);
+renderer.setSize(innerWidth,innerHeight);renderer.setPixelRatio(Math.min(devicePixelRatio,1.7));renderer.toneMapping=T.ACESFilmicToneMapping;renderer.toneMappingExposure=1.12;renderer.shadowMap.enabled=true;renderer.shadowMap.type=T.PCFSoftShadowMap;$('game').appendChild(renderer.domElement);setupAtmosphere(scene,renderer);
+scene.add(new T.HemisphereLight(0xb5d6f4,0x60594e,1.65));const sun=new T.DirectionalLight(0xffd8bb,3.0);sun.position.set(-40,65,25);sun.castShadow=true;Object.assign(sun.shadow.camera,{left:-65,right:65,top:65,bottom:-65,far:180});sun.shadow.mapSize.set(2048,2048);sun.shadow.normalBias=.045;sun.shadow.bias=-.00015;scene.add(sun);
 const solids=[],targets=[];const mats=new Map();const geometry=new T.BoxGeometry(1,1,1);
 let level='ground';
-function mat(color){if(!mats.has(color))mats.set(color,new T.MeshStandardMaterial({color,roughness:.92}));return mats.get(color);}
+function mat(color){if(!mats.has(color))mats.set(color,textured(color,'concrete'));return mats.get(color);}
 function box(x,y,z,w,h,d,color,solid=false){const o=new T.Mesh(geometry,typeof color==='number'?mat(color):color);o.position.set(x,y,z);o.scale.set(w,h,d);o.castShadow=true;o.receiveShadow=true;scene.add(o);if(solid)solids.push({x,y,z,w,h,d});return o;}
 function target(id,x,y,z,label,floor='cabin'){const o=box(x,y,z,.65,.32,.26,0x29404b);const lamp=new T.Mesh(new T.SphereGeometry(.075,8,8),new T.MeshBasicMaterial({color:0x80faff}));lamp.position.set(x,y+.2,z);scene.add(lamp);targets.push({id,o,label,floor});}
 const world=buildWorld({scene,box,target});
 const hospital=buildHospital({scene,box,target,solids});
 const flashlight=new T.SpotLight(0xfff0cf,45,32,.36,.55,1.5);camera.add(flashlight);camera.add(flashlight.target);flashlight.target.position.set(0,0,-1);flashlight.visible=false;scene.add(camera);
 // Mãos e rádio portátil simplificados, presos à câmera.
-const hand=new T.Mesh(new T.BoxGeometry(.16,.19,.43),mat(0x786454));hand.position.set(.36,-.33,-.66);hand.rotation.x=-.25;camera.add(hand);const device=new T.Mesh(new T.BoxGeometry(.19,.27,.09),mat(0x27372e));device.position.set(.36,-.23,-.77);camera.add(device);
+const sleeve=new T.Mesh(new T.CapsuleGeometry(.105,.29,5,12),textured(0x343c42,'metal'));sleeve.position.set(.38,-.39,-.57);sleeve.rotation.x=Math.PI/2-.24;camera.add(sleeve);const glove=new T.Mesh(new T.CapsuleGeometry(.078,.11,5,12),new T.MeshStandardMaterial({color:0x3d3934,roughness:.95}));glove.position.set(.36,-.26,-.73);glove.rotation.x=.4;camera.add(glove);const device=new T.Mesh(new T.BoxGeometry(.19,.27,.09),mat(0x27372e));device.position.set(.36,-.19,-.79);camera.add(device);const radioModel=model('handheld-radio',camera,{position:[.36,-.17,-.79],scale:.72,rotation:0,fallback:[device]});
 const keys=new Set();let s=initial(),mode='menu',mapOpen=false,started=false,subtitleTimer,ctx,noiseGain,near=null,monitorGain,monitorPan,monitorOsc,tabletTimer,thirdAt=0,blockedAt=0,hintStage=0;
 function audio(){try{if(!ctx){ctx=new AudioContext();const buffer=ctx.createBuffer(1,ctx.sampleRate*2,ctx.sampleRate);const a=buffer.getChannelData(0);for(let i=0;i<a.length;i++)a[i]=(Math.random()*2-1)*.4;const n=ctx.createBufferSource();n.buffer=buffer;n.loop=true;const filter=ctx.createBiquadFilter();filter.type='bandpass';filter.frequency.value=740;noiseGain=ctx.createGain();noiseGain.gain.value=.015;n.connect(filter).connect(noiseGain).connect(ctx.destination);n.start();}if(!monitorOsc){monitorOsc=ctx.createOscillator();monitorOsc.frequency.value=880;monitorGain=ctx.createGain();monitorGain.gain.value=0;monitorPan=ctx.createStereoPanner();monitorOsc.connect(monitorGain).connect(monitorPan).connect(ctx.destination);monitorOsc.start();}ctx.resume().catch(()=>{});}catch{}}
 function say(t){$('subtitle').textContent=t;clearTimeout(subtitleTimer);subtitleTimer=setTimeout(()=>$('subtitle').textContent='',10000);}
